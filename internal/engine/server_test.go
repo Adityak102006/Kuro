@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"goshark/internal/ipc"
+	"kuro/internal/ipc"
 )
 
 func TestOpenCaptureStreamsRowsAndEnd(t *testing.T) {
@@ -82,7 +82,7 @@ func TestLocalIPCStreamsCapture(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Unix domain socket integration is platform-specific")
 	}
-	path := filepath.Join(t.TempDir(), "goshark", "engine.sock")
+	path := filepath.Join(t.TempDir(), "kuro", "engine.sock")
 	listener, err := ipc.ListenLocal(path)
 	if err != nil {
 		t.Fatal(err)
@@ -174,3 +174,4 @@ func invoke(t *testing.T, server *Server, request ipc.Message) ipc.Message {
 	}
 	return message
 }
+

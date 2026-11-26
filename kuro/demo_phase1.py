@@ -7,7 +7,7 @@ No real dissectors are registered yet, so the output will be a single
 """
 from __future__ import annotations
 
-from goshark.dissect import dissect_packet, registry
+from kuro.dissect import dissect_packet, registry
 
 
 def main() -> None:

@@ -31,7 +31,7 @@ class EngineManager:
             config_path = os.fspath(Path.home() / "Library" / "Application Support")
         else:
             config_path = os.environ.get("XDG_CONFIG_HOME") or os.fspath(Path.home() / ".config")
-        self.socket_path = Path(config_path) / "goshark" / "engine.sock"
+        self.socket_path = Path(config_path) / "kuro" / "engine.sock"
         self._lock = threading.RLock()
         self._process: subprocess.Popen[bytes] | None = None
         self._active: set[IpcTask] = set()
@@ -72,7 +72,7 @@ class EngineManager:
             connection.connect(os.fspath(self.socket_path))
         except OSError as error:
             connection.close()
-            raise EngineError(f"Could not connect to the goshark engine: {error}") from error
+            raise EngineError(f"Could not connect to the kuro engine: {error}") from error
         return connection
 
     def _ensure_daemon(self) -> None:
@@ -84,7 +84,7 @@ class EngineManager:
             else:
                 executable = self._find_executable()
                 if executable is None:
-                    raise EngineError("gosharkd was not found. Build it with `go build -o bin/gosharkd ./cmd/gosharkd` or set GOSHARK_ENGINE.")
+                    raise EngineError("kurod was not found. Build it with `go build -o bin/kurod ./cmd/kurod` or set KURO_ENGINE.")
                 self.socket_path.parent.mkdir(parents=True, exist_ok=True)
                 options: dict[str, Any] = {"stdin": subprocess.DEVNULL, "stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
                 if sys.platform == "win32":
@@ -96,9 +96,9 @@ class EngineManager:
                 if self._probe():
                     return
                 if process.poll() is not None:
-                    raise EngineError(f"gosharkd exited with status {process.returncode}")
+                    raise EngineError(f"kurod exited with status {process.returncode}")
                 time.sleep(0.05)
-            raise EngineError("Timed out waiting for gosharkd to start")
+            raise EngineError("Timed out waiting for kurod to start")
 
     def _probe(self) -> bool:
         connection = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
@@ -113,13 +113,13 @@ class EngineManager:
 
     @staticmethod
     def _find_executable() -> Path | None:
-        override = os.environ.get("GOSHARK_ENGINE")
+        override = os.environ.get("KURO_ENGINE")
         if override:
             candidate = Path(override).expanduser()
             if candidate.is_file():
                 return candidate.resolve()
             return None
-        executable_name = "gosharkd.exe" if sys.platform == "win32" else "gosharkd"
+        executable_name = "kurod.exe" if sys.platform == "win32" else "kurod"
         bundled = Path(sys.executable).resolve().parent / executable_name
         if bundled.is_file():
             return bundled
@@ -128,7 +128,7 @@ class EngineManager:
             candidate = source_root / relative
             if candidate.is_file():
                 return candidate
-        located = shutil.which(executable_name)
+        located = shutil.which("kurod")
         return Path(located) if located else None
 
     def shutdown(self) -> None:

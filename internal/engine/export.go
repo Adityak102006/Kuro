@@ -9,9 +9,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"goshark/internal/capturefile"
-	"goshark/internal/displayfilter"
-	"goshark/internal/ipc"
+	"kuro/internal/capturefile"
+	"kuro/internal/displayfilter"
+	"kuro/internal/ipc"
 )
 
 func (s *Server) saveCapture(ctx context.Context, request ipc.Message, connection net.Conn) (runErr error) {
@@ -117,3 +117,4 @@ func (s *Server) saveCapture(ctx context.Context, request ipc.Message, connectio
 		ID: request.ID, Type: "response", Format: "pcap", Captured: captured, Displayed: exported, Truncated: captureTruncated,
 	})
 }
+

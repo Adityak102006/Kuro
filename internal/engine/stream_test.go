@@ -11,8 +11,8 @@ import (
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/layers"
 
-	"goshark/internal/capturefile"
-	"goshark/internal/ipc"
+	"kuro/internal/capturefile"
+	"kuro/internal/ipc"
 )
 
 func TestFollowTCPStreamReassemblesOutOfOrderTCPData(t *testing.T) {
@@ -173,3 +173,4 @@ func TestFollowTCPStreamReassemblesOfflineCapture(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+

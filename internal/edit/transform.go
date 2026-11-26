@@ -15,7 +15,7 @@ import (
 	"github.com/gopacket/gopacket"
 	"github.com/gopacket/gopacket/pcapgo"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 type Range struct {
@@ -280,3 +280,4 @@ func NewTime(value string) (time.Time, error) {
 	}
 	return parsed.UTC(), nil
 }
+

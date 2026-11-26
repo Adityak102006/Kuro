@@ -15,10 +15,10 @@ import (
 	"github.com/gopacket/gopacket/layers"
 	"github.com/gopacket/gopacket/pcapgo"
 
-	"goshark/internal/capture"
-	"goshark/internal/capturefile"
-	"goshark/internal/displayfilter"
-	"goshark/internal/dissection"
+	"kuro/internal/capture"
+	"kuro/internal/capturefile"
+	"kuro/internal/displayfilter"
+	"kuro/internal/dissection"
 )
 
 type options struct {
@@ -59,14 +59,14 @@ func main() {
 }
 
 func run(arguments []string) error {
-	flags := flag.NewFlagSet("tgoshark", flag.ContinueOnError)
+	flags := flag.NewFlagSet("tkuro", flag.ContinueOnError)
 	flags.SetOutput(os.Stderr)
 	var selected options
 	flags.BoolVar(&selected.interfaces, "interfaces", false, "list capture interfaces")
 	flags.StringVar(&selected.readPath, "read", "", "read a capture file")
 	flags.StringVar(&selected.interfaceName, "interface", "", "capture from an interface")
 	flags.StringVar(&selected.captureFilter, "capture-filter", "", "capture filter compiled by libpcap")
-	flags.StringVar(&selected.displayFilter, "display-filter", "", "goshark display filter")
+	flags.StringVar(&selected.displayFilter, "display-filter", "", "kuro display filter")
 	flags.StringVar(&selected.outputPath, "output", "", "write captured packets as pcap")
 	flags.Int64Var(&selected.limit, "limit", 0, "stop after reading this many packets; zero is unlimited")
 	flags.IntVar(&selected.snaplen, "snaplen", 262144, "maximum captured bytes per packet")
@@ -74,7 +74,7 @@ func run(arguments []string) error {
 	flags.BoolVar(&selected.verbose, "verbose", false, "print protocol fields")
 	flags.BoolVar(&selected.hexDump, "hex", false, "print packet bytes as hex and ASCII")
 	flags.Usage = func() {
-		fmt.Fprintln(os.Stderr, "Usage: tgoshark --interfaces | --read FILE | --interface NAME [options]")
+		fmt.Fprintln(os.Stderr, "Usage: tkuro --interfaces | --read FILE | --interface NAME [options]")
 		flags.PrintDefaults()
 	}
 	if err := flags.Parse(arguments); err != nil {

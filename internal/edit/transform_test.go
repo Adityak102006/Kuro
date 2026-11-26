@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 func TestParseAndMergeRanges(t *testing.T) {
@@ -137,3 +137,4 @@ func TestTimeWindowBoundaries(t *testing.T) {
 		}
 	}
 }
+

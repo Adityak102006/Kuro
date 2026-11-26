@@ -290,7 +290,7 @@ class FollowStreamWindow(QMainWindow):
 class MainWindow(QMainWindow):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("goshark")
+        self.setWindowTitle("kuro")
         self.setWindowIcon(brand_icon())
         self.resize(1440, 790)
         self.setMinimumSize(980, 620)
@@ -333,7 +333,7 @@ class MainWindow(QMainWindow):
         self.focus_filter_action = QAction("Focus display filter", self)
         self.focus_filter_action.setShortcut(QKeySequence("Ctrl+/"))
         self.focus_filter_action.triggered.connect(self._focus_display_filter)
-        self.about_action = QAction("About goshark", self)
+        self.about_action = QAction("About kuro", self)
         self.about_action.triggered.connect(self._show_about)
         self.follow_action = QAction("Follow TCP stream", self)
         self.follow_action.setEnabled(False)
@@ -371,14 +371,14 @@ class MainWindow(QMainWindow):
         toolbar_layout.setSpacing(8)
         self.brand_logo = QLabel()
         self.brand_logo.setObjectName("brandLogo")
-        self.brand_logo.setAccessibleName("goshark logo")
-        self.brand_logo.setToolTip("goshark")
+        self.brand_logo.setAccessibleName("kuro logo")
+        self.brand_logo.setToolTip("kuro")
         self.brand_logo.setFixedSize(30, 30)
         self.brand_logo.setPixmap(QPixmap(str(LOGO_PATH)).scaled(
             30, 30, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
         ))
         toolbar_layout.addWidget(self.brand_logo)
-        self.brand_name = QLabel("goshark")
+        self.brand_name = QLabel("kuro")
         self.brand_name.setObjectName("brandName")
         self.brand_name.setStyleSheet("font-size: 15px; font-weight: 600; letter-spacing: 0.5px; color: #f0f2ef; padding-right: 8px;")
         toolbar_layout.addWidget(self.brand_name)
@@ -471,7 +471,7 @@ class MainWindow(QMainWindow):
         self.display_filter.setFocus()
 
     def _show_about(self) -> None:
-        QMessageBox.about(self, "About goshark", "goshark\nNative PySide6 interface with a local Go packet engine.")
+        QMessageBox.about(self, "About kuro", "kuro\nNative PySide6 interface with a local Go packet engine.")
 
     def _submit(self, operation: str, values: dict[str, Any], meta: dict[str, Any]) -> int:
         task = self.manager.submit(operation, values, meta)
@@ -498,7 +498,7 @@ class MainWindow(QMainWindow):
         if not source.get("path") and not source.get("capture_id"):
             self.statusBar().showMessage("No capture is available to export")
             return
-        suggested = Path(self._current_path).with_suffix(".pcap").name if self._current_path else "goshark-live-capture.pcap"
+        suggested = Path(self._current_path).with_suffix(".pcap").name if self._current_path else "kuro-live-capture.pcap"
         title = "Save completed live capture as PCAP" if live_source else "Save capture as"
         path, _ = QFileDialog.getSaveFileName(self, title, suggested, "PCAP capture (*.pcap);;All files (*)")
         if not path:
@@ -756,7 +756,7 @@ class MainWindow(QMainWindow):
             self.filter_status.setText("Invalid or unavailable")
         self.statusBar().showMessage(message)
         if kind not in ("bytes", "detail", "interfaces"):
-            QMessageBox.warning(self, "goshark engine", message)
+            QMessageBox.warning(self, "kuro engine", message)
 
     def _handle_finished(self, request_id: int, token: Any) -> None:
         self._request_meta.pop(request_id, None)

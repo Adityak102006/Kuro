@@ -8,7 +8,7 @@ import (
 
 	"github.com/gopacket/gopacket/layers"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 func TestRealCaptureProvidesSelectableFieldRanges(t *testing.T) {
@@ -120,3 +120,4 @@ func FuzzDissect(f *testing.F) {
 		}
 	})
 }
+

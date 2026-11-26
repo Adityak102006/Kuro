@@ -36,7 +36,7 @@ func DefaultSocketPath() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("resolve user configuration directory: %w", err)
 	}
-	return filepath.Join(directory, "goshark", "engine.sock"), nil
+	return filepath.Join(directory, "kuro", "engine.sock"), nil
 }
 
 func ListenLocal(path string) (net.Listener, error) {
@@ -77,7 +77,7 @@ func ListenLocal(path string) (net.Listener, error) {
 			if closeErr := connection.Close(); closeErr != nil {
 				return nil, fmt.Errorf("close IPC socket probe: %w", closeErr)
 			}
-			return nil, errors.New("goshark engine is already listening on the IPC socket")
+			return nil, errors.New("kuro engine is already listening on the IPC socket")
 		}
 		if err := os.Remove(name); err != nil {
 			return nil, fmt.Errorf("remove stale IPC socket: %w", err)

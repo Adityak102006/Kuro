@@ -10,7 +10,7 @@ import (
 	"github.com/gopacket/gopacket/layers"
 	"github.com/gopacket/gopacket/pcap"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 type Interface struct {
@@ -131,3 +131,4 @@ func readStats(handle *pcap.Handle) CaptureStats {
 		InterfaceDrops: stats.PacketsIfDropped,
 	}
 }
+

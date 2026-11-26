@@ -5,7 +5,7 @@ import (
 	"net"
 	"testing"
 
-	"goshark/internal/ipc"
+	"kuro/internal/ipc"
 )
 
 func TestOpenWirelessCaptureUsesBeaconSummary(t *testing.T) {
@@ -38,3 +38,4 @@ func TestOpenWirelessCaptureUsesBeaconSummary(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+

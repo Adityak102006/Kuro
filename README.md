@@ -1,4 +1,4 @@
-# goshark
+# kuro
 
 A native Qt Widgets packet analyzer with a Go capture engine. The desktop client uses PySide6; it does not embed a browser or WebView. The interface follows the approved matte-black native desktop design.
 
@@ -21,7 +21,7 @@ chmod +x install.sh
 - `./install.sh --no-setcap` — Skip granting `cap_net_raw` packet capture capabilities.
 - `./install.sh --no-desktop` — Skip creating the desktop launcher menu icon.
 
-Once installed, launch **goshark** with the simple runner:
+Once installed, launch **kuro** with the simple runner:
 
 ```sh
 # Start the graphical application:
@@ -32,7 +32,7 @@ Once installed, launch **goshark** with the simple runner:
 
 # Or run from the virtual environment:
 source .venv/bin/activate
-goshark testdata/http.pcap
+kuro testdata/http.pcap
 ```
 
 ---
@@ -44,18 +44,18 @@ If you prefer to configure your environment manually:
 ```sh
 mkdir -p bin
 go test ./...
-go build -o bin/gosharkd ./cmd/gosharkd
+go build -o bin/kurod ./cmd/kurod
 python -m pip install -e .
-goshark
+kuro
 ```
 
 To open a capture from the command line:
 
 ```sh
-goshark testdata/http.pcap
+kuro testdata/http.pcap
 ```
 
-The GUI starts `gosharkd` on demand. Set `GOSHARK_ENGINE` to the engine executable's full path if it is not in `bin/`, next to the application, or on `PATH`.
+The GUI starts `kurod` on demand. Set `KURO_ENGINE` to the engine executable's full path if it is not in `bin/`, next to the application, or on `PATH`.
 
 ## Command-line tools
 
@@ -63,17 +63,17 @@ Build the native packet CLI and editcap-like utility:
 
 ```sh
 mkdir -p bin
-go build -o bin/tgoshark ./cmd/tgoshark
+go build -o bin/tkuro ./cmd/tkuro
 go build -o bin/goedit ./cmd/goedit
 ```
 
-`tgoshark --interfaces` lists capture interfaces. Read and display-filter a file with:
+`tkuro --interfaces` lists capture interfaces. Read and display-filter a file with:
 
 ```sh
-bin/tgoshark --read testdata/http.pcap --display-filter 'tcp.port == 80' --verbose --hex
+bin/tkuro --read testdata/http.pcap --display-filter 'tcp.port == 80' --verbose --hex
 ```
 
-For live capture, select an interface with `--interface NAME`; `--capture-filter` uses the installed libpcap filter compiler, while `--display-filter` uses goshark's filter language. `--limit`, `--snaplen`, `--promiscuous`, and `--output` control capture. `--output` writes every packet read to classic PCAP; the display filter controls which packets are printed, not which packets are written. Run either binary with `--help` for its exact option list.
+For live capture, select an interface with `--interface NAME`; `--capture-filter` uses the installed libpcap filter compiler, while `--display-filter` uses kuro's filter language. `--limit`, `--snaplen`, `--promiscuous`, and `--output` control capture. `--output` writes every packet read to classic PCAP; the display filter controls which packets are printed, not which packets are written. Run either binary with `--help` for its exact option list.
 
 `goedit` applies editcap-like selection and rewrite operations. For example, keep the first packet and shift its timestamp by one second:
 

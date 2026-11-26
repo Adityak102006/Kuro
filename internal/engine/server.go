@@ -10,11 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"goshark/internal/capture"
-	"goshark/internal/capturefile"
-	"goshark/internal/displayfilter"
-	"goshark/internal/dissection"
-	"goshark/internal/ipc"
+	"kuro/internal/capture"
+	"kuro/internal/capturefile"
+	"kuro/internal/displayfilter"
+	"kuro/internal/dissection"
+	"kuro/internal/ipc"
 )
 
 type Server struct {
@@ -480,3 +480,4 @@ func writeMessage(connection net.Conn, message ipc.Message) error {
 	}
 	return connection.SetWriteDeadline(time.Time{})
 }
+

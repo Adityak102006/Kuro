@@ -3,8 +3,8 @@ Tests for dissect.registry module.
 """
 import pytest
 
-from goshark.dissect.registry import DissectorRegistry
-from goshark.dissect.tree import ProtocolTree
+from kuro.dissect.registry import DissectorRegistry
+from kuro.dissect.tree import ProtocolTree
 
 
 def dummy_dissector(_: bytes) -> ProtocolTree:
@@ -30,10 +30,10 @@ def test_heuristic_storage():
 
 
 def test_global_registry_singleton():
-    from goshark.dissect import registry as global_reg
+    from kuro.dissect import registry as global_reg
 
     assert isinstance(global_reg, DissectorRegistry)
     # ensure it's the same instance across imports
-    from goshark.dissect import registry as global_reg2
+    from kuro.dissect import registry as global_reg2
 
     assert global_reg is global_reg2

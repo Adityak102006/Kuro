@@ -1,8 +1,8 @@
 """
 Tests for dissect.cache module.
 """
-from goshark.dissect.cache import dissect_packet
-from goshark.dissect.tree import ProtocolTree
+from kuro.dissect.cache import dissect_packet
+from kuro.dissect.tree import ProtocolTree
 
 
 def test_dissect_packet_fallback_raw():

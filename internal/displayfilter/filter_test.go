@@ -8,7 +8,7 @@ import (
 
 	"github.com/gopacket/gopacket/layers"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 func TestSupportedGrammar(t *testing.T) {
@@ -147,3 +147,4 @@ func FuzzDisplayFilterPacket(f *testing.F) {
 		_ = filter.Match(data, layers.LinkTypeEthernet, uint32(len(data)))
 	})
 }
+

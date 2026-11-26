@@ -11,8 +11,8 @@ from .ui import MainWindow, set_dark_application_style
 
 
 def main() -> int:
-    QCoreApplication.setOrganizationName("goshark")
-    QCoreApplication.setApplicationName("goshark")
+    QCoreApplication.setOrganizationName("kuro")
+    QCoreApplication.setApplicationName("kuro")
     QCoreApplication.setApplicationVersion(__version__)
     application = QApplication(sys.argv)
     application.setStyle("Fusion")

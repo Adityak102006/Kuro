@@ -3,8 +3,8 @@ Tests for dissect.tree module.
 """
 import pytest
 
-from goshark.dissect.fields import Field, FieldType
-from goshark.dissect.tree import ProtocolTree
+from kuro.dissect.fields import Field, FieldType
+from kuro.dissect.tree import ProtocolTree
 
 
 def test_protocol_tree_basic():

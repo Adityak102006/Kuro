@@ -15,8 +15,8 @@ import (
 	"github.com/gopacket/gopacket/layers"
 	"github.com/gopacket/gopacket/tcpassembly"
 
-	"goshark/internal/capturefile"
-	"goshark/internal/ipc"
+	"kuro/internal/capturefile"
+	"kuro/internal/ipc"
 )
 
 const (
@@ -318,3 +318,4 @@ func portString(endpoint gopacket.Endpoint) string {
 	}
 	return strconv.Itoa(int(binary.BigEndian.Uint16(raw)))
 }
+

@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"goshark/internal/capturefile"
-	"goshark/internal/ipc"
+	"kuro/internal/capturefile"
+	"kuro/internal/ipc"
 )
 
 func TestExportOfflineCaptureToPCAP(t *testing.T) {
@@ -198,3 +198,4 @@ func TestExportRejectsSameSourceAndDestination(t *testing.T) {
 		t.Fatal("same-source export was accepted")
 	}
 }
+

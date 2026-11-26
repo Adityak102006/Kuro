@@ -46,7 +46,7 @@ func NewAtomicFile(path string) (*AtomicFile, error) {
 		if _, err := rand.Read(random[:]); err != nil {
 			return nil, errors.Join(fmt.Errorf("generate temporary output name: %w", err), root.Close())
 		}
-		temporary := ".goshark-" + hex.EncodeToString(random[:]) + ".tmp"
+		temporary := ".kuro-" + hex.EncodeToString(random[:]) + ".tmp"
 		file, err := root.OpenFile(temporary, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
 		if errors.Is(err, os.ErrExist) {
 			continue

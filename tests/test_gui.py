@@ -9,10 +9,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 
-from goshark.branding import LOGO_PATH, brand_icon
-from goshark.engine import IpcTask
-from goshark.model import PacketTableModel
-from goshark.ui import FollowStreamWindow, HexView, MainWindow
+from kuro.branding import LOGO_PATH, brand_icon
+from kuro.engine import IpcTask
+from kuro.model import PacketTableModel
+from kuro.ui import FollowStreamWindow, HexView, MainWindow
 
 
 class GuiTests(unittest.TestCase):
@@ -97,7 +97,7 @@ class GuiTests(unittest.TestCase):
         self.assertTrue(LOGO_PATH.is_file())
         self.assertFalse(brand_icon().isNull())
         self.assertFalse(window.windowIcon().isNull())
-        self.assertEqual(window.brand_name.text(), "goshark")
+        self.assertEqual(window.brand_name.text(), "kuro")
         self.assertFalse(window.follow_action.isEnabled())
         self.assertFalse(window.save_action.isEnabled())
         window.close()
@@ -132,7 +132,7 @@ class GuiTests(unittest.TestCase):
         window = MainWindow()
         opened = []
         window._open_capture = opened.append
-        with patch("goshark.ui.QFileDialog.getOpenFileName", return_value=("/captures/sample.pcapng.gz", "")) as dialog:
+        with patch("kuro.ui.QFileDialog.getOpenFileName", return_value=("/captures/sample.pcapng.gz", "")) as dialog:
             window._choose_capture()
         self.assertIn("*.gz", dialog.call_args.args[3])
         self.assertEqual(opened, ["/captures/sample.pcapng.gz"])
@@ -145,7 +145,7 @@ class GuiTests(unittest.TestCase):
         window._submit = lambda operation, values, meta: submitted.append((operation, values, meta)) or len(submitted)
         window._current_path = "/captures/source.pcapng"
         window.display_filter.setText("tcp.port == 80")
-        with patch("goshark.ui.QFileDialog.getSaveFileName", return_value=("/captures/filtered.pcap", "PCAP capture (*.pcap)")):
+        with patch("kuro.ui.QFileDialog.getSaveFileName", return_value=("/captures/filtered.pcap", "PCAP capture (*.pcap)")):
             window._save_capture()
         self.assertEqual(submitted[0][0], "save_capture")
         self.assertEqual(submitted[0][1], {
@@ -163,7 +163,7 @@ class GuiTests(unittest.TestCase):
         submitted = []
         window._submit = lambda operation, values, meta: submitted.append((operation, values, meta)) or len(submitted)
         window._capture_id = "session-1"
-        with patch("goshark.ui.QFileDialog.getSaveFileName", return_value=("/captures/recent.pcap", "PCAP")) as dialog:
+        with patch("kuro.ui.QFileDialog.getSaveFileName", return_value=("/captures/recent.pcap", "PCAP")) as dialog:
             window._save_capture()
         self.assertEqual(dialog.call_args.args[1], "Save completed live capture as PCAP")
         self.assertEqual(submitted[0][1]["capture_id"], "session-1")

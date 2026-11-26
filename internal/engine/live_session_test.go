@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"goshark/internal/capturefile"
-	"goshark/internal/ipc"
+	"kuro/internal/capturefile"
+	"kuro/internal/ipc"
 )
 
 func TestLivePacketBufferIsBoundedAndCopiesData(t *testing.T) {
@@ -216,3 +216,4 @@ func TestLivePacketDetailAndByteRange(t *testing.T) {
 		t.Fatal("missing live packet did not report expiration")
 	}
 }
+

@@ -9,8 +9,8 @@ import (
 	"os"
 	"os/signal"
 
-	"goshark/internal/engine"
-	"goshark/internal/ipc"
+	"kuro/internal/engine"
+	"kuro/internal/ipc"
 )
 
 func main() {
@@ -21,7 +21,7 @@ func main() {
 }
 
 func run(arguments []string) (runErr error) {
-	flags := flag.NewFlagSet("gosharkd", flag.ContinueOnError)
+	flags := flag.NewFlagSet("kurod", flag.ContinueOnError)
 	flags.SetOutput(os.Stderr)
 	socketPath, err := ipc.DefaultSocketPath()
 	if err != nil {
@@ -44,7 +44,7 @@ func run(arguments []string) (runErr error) {
 			runErr = errors.Join(runErr, closeErr)
 		}
 	}()
-	fmt.Fprintf(os.Stderr, "goshark engine listening on local IPC socket\n")
+	fmt.Fprintf(os.Stderr, "kuro engine listening on local IPC socket\n")
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
 	server := &engine.Server{}

@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"goshark/internal/capturefile"
-	"goshark/internal/edit"
+	"kuro/internal/capturefile"
+	"kuro/internal/edit"
 )
 
 func main() {

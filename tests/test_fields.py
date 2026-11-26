@@ -3,7 +3,7 @@ Tests for dissect.fields module.
 """
 import pytest
 
-from goshark.dissect.fields import Field, FieldType
+from kuro.dissect.fields import Field, FieldType
 
 
 def test_field_creation_all_types():

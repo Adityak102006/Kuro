@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 func TestListInterfaces(t *testing.T) {
@@ -46,3 +46,4 @@ func TestCaptureRejectsInvalidOptions(t *testing.T) {
 		})
 	}
 }
+

@@ -15,7 +15,7 @@ func TestListenLocalRestrictsDirectoryAndSocket(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Unix socket permission modes are not available on Windows")
 	}
-	path := filepath.Join(t.TempDir(), "goshark", "engine.sock")
+	path := filepath.Join(t.TempDir(), "kuro", "engine.sock")
 	listener, err := ListenLocal(path)
 	if err != nil {
 		t.Fatal(err)

@@ -9,7 +9,7 @@ import (
 	"os"
 	"sync"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 const (
@@ -43,7 +43,7 @@ func (s *Server) createLiveSession() (string, error) {
 		return "", errors.New("could not create live capture session id")
 	}
 	id := hex.EncodeToString(randomID[:])
-	directory, err := os.MkdirTemp("", "goshark-live-")
+	directory, err := os.MkdirTemp("", "kuro-live-")
 	if err != nil {
 		return "", errors.New("could not create a private live capture spool")
 	}
@@ -231,7 +231,7 @@ func (s *Server) snapshotLiveCapture(ctx context.Context, sessionID string) (str
 	if !session.spoolHeader || session.spoolSize <= 24 {
 		return "", nil, session.spoolTruncated, errors.New("no packets were recorded in the live capture")
 	}
-	snapshot, err := os.CreateTemp("", "goshark-live-snapshot-*.pcap")
+	snapshot, err := os.CreateTemp("", "kuro-live-snapshot-*.pcap")
 	if err != nil {
 		return "", nil, session.spoolTruncated, errors.New("could not create a temporary live capture snapshot")
 	}
@@ -288,3 +288,4 @@ func (s *Server) Close() error {
 	}
 	return closeErr
 }
+

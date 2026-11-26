@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# goshark Installation Script
+# kuro Installation Script
 # Installs system dependencies, Python environment, builds Go engines,
 # and configures live packet capture permissions.
 # ==============================================================================
@@ -84,7 +84,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 echo -e "${BOLD}=====================================================${RESET}"
-echo -e "${BOLD}         goshark Automated Installer                 ${RESET}"
+echo -e "${BOLD}         kuro Automated Installer                 ${RESET}"
 echo -e "${BOLD}=====================================================${RESET}"
 echo ""
 
@@ -92,7 +92,7 @@ echo ""
 OS_TYPE="$(uname -s)"
 if [[ "$OS_TYPE" != "Linux" ]]; then
     log_warn "Current operating system is '${OS_TYPE}'."
-    log_warn "goshark is designed and verified for Linux (uses Linux AF_UNIX and libpcap)."
+    log_warn "kuro is designed and verified for Linux (uses Linux AF_UNIX and libpcap)."
     log_warn "If you are on Windows, we strongly recommend running inside WSL2 (Ubuntu)."
     if [[ "$AUTO_YES" != true ]]; then
         read -r -p "Do you want to continue anyway? [y/N] " response
@@ -211,7 +211,7 @@ log_info "Verifying Go compiler..."
 if ! command -v go >/dev/null 2>&1; then
     log_error "Go compiler ('go') was not found in PATH."
     echo ""
-    echo "goshark requires Go to compile the backend capture engine."
+    echo "kuro requires Go to compile the backend capture engine."
     echo "Please install Go from your package manager (e.g. 'sudo apt install golang-go')"
     echo "or download the official binary from: https://go.dev/dl/"
     exit 1
@@ -249,43 +249,43 @@ fi
 VENV_PYTHON="$VENV_DIR/bin/python"
 VENV_PIP="$VENV_DIR/bin/pip"
 
-log_info "Upgrading pip and installing PySide6 / goshark..."
+log_info "Upgrading pip and installing PySide6 / kuro..."
 "$VENV_PIP" install --upgrade pip
 "$VENV_PIP" install -e "$SCRIPT_DIR"
-log_success "Python package 'goshark' installed successfully in virtual environment."
+log_success "Python package 'kuro' installed successfully in virtual environment."
 
 # 6. Compile Go binaries
 log_info "Compiling Go engine and CLI utilities..."
 mkdir -p "$SCRIPT_DIR/bin"
 
-log_info "Building bin/gosharkd..."
-go build -o "$SCRIPT_DIR/bin/gosharkd" "$SCRIPT_DIR/cmd/gosharkd"
+log_info "Building bin/kurod..."
+go build -o "$SCRIPT_DIR/bin/kurod" "$SCRIPT_DIR/cmd/kurod"
 
-log_info "Building bin/tgoshark..."
-go build -o "$SCRIPT_DIR/bin/tgoshark" "$SCRIPT_DIR/cmd/tgoshark"
+log_info "Building bin/tkuro..."
+go build -o "$SCRIPT_DIR/bin/tkuro" "$SCRIPT_DIR/cmd/tkuro"
 
 log_info "Building bin/goedit..."
 go build -o "$SCRIPT_DIR/bin/goedit" "$SCRIPT_DIR/cmd/goedit"
 
-# Also place gosharkd into .venv/bin so goshark can always find it next to sys.executable
-cp "$SCRIPT_DIR/bin/gosharkd" "$VENV_DIR/bin/gosharkd"
+# Also place kurod into .venv/bin so kuro can always find it next to sys.executable
+cp "$SCRIPT_DIR/bin/kurod" "$VENV_DIR/bin/kurod"
 
-log_success "Compiled Go binaries: bin/gosharkd, bin/tgoshark, bin/goedit."
+log_success "Compiled Go binaries: bin/kurod, bin/tkuro, bin/goedit."
 
 # 7. Configure capture permissions (setcap)
 if [[ "$CONFIGURE_SETCAP" == true ]]; then
     if command -v setcap >/dev/null 2>&1 && [[ -n "$SUDO" || $EUID -eq 0 ]]; then
-        log_info "Granting raw network capture permissions to gosharkd and tgoshark..."
+        log_info "Granting raw network capture permissions to kurod and tkuro..."
         set +e
-        $SUDO setcap cap_net_raw,cap_net_admin=eip "$SCRIPT_DIR/bin/gosharkd"
-        $SUDO setcap cap_net_raw,cap_net_admin=eip "$VENV_DIR/bin/gosharkd"
-        $SUDO setcap cap_net_raw,cap_net_admin=eip "$SCRIPT_DIR/bin/tgoshark"
+        $SUDO setcap cap_net_raw,cap_net_admin=eip "$SCRIPT_DIR/bin/kurod"
+        $SUDO setcap cap_net_raw,cap_net_admin=eip "$VENV_DIR/bin/kurod"
+        $SUDO setcap cap_net_raw,cap_net_admin=eip "$SCRIPT_DIR/bin/tkuro"
         set -e
         log_success "Network capture permissions configured (cap_net_raw,cap_net_admin)."
     else
         log_warn "setcap not configured. To enable live capture without running as root, run:"
-        echo "  sudo setcap cap_net_raw,cap_net_admin=eip $SCRIPT_DIR/bin/gosharkd"
-        echo "  sudo setcap cap_net_raw,cap_net_admin=eip $SCRIPT_DIR/bin/tgoshark"
+        echo "  sudo setcap cap_net_raw,cap_net_admin=eip $SCRIPT_DIR/bin/kurod"
+        echo "  sudo setcap cap_net_raw,cap_net_admin=eip $SCRIPT_DIR/bin/tkuro"
     fi
 fi
 
@@ -295,12 +295,12 @@ cat << 'RUNNER_EOF' > "$RUNNER"
 #!/usr/bin/env bash
 set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ -f "$DIR/.venv/bin/goshark" ]; then
-    exec "$DIR/.venv/bin/goshark" "$@"
-elif command -v goshark >/dev/null 2>&1; then
-    exec goshark "$@"
+if [ -f "$DIR/.venv/bin/kuro" ]; then
+    exec "$DIR/.venv/bin/kuro" "$@"
+elif command -v kuro >/dev/null 2>&1; then
+    exec kuro "$@"
 else
-    echo "Error: goshark executable not found. Please run ./install.sh first." >&2
+    echo "Error: kuro executable not found. Please run ./install.sh first." >&2
     exit 1
 fi
 RUNNER_EOF
@@ -308,13 +308,13 @@ chmod +x "$RUNNER"
 
 # 9. Optional Desktop Launcher
 if [[ "$CREATE_DESKTOP_ENTRY" == true && -d "$HOME/.local/share/applications" ]]; then
-    DESKTOP_FILE="$HOME/.local/share/applications/goshark.desktop"
-    ICON_FILE="$SCRIPT_DIR/goshark/assets/goshark-logo.png"
+    DESKTOP_FILE="$HOME/.local/share/applications/kuro.desktop"
+    ICON_FILE="$SCRIPT_DIR/kuro/assets/kuro-logo.png"
     cat << DESKTOP_EOF > "$DESKTOP_FILE"
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Goshark
+Name=Kuro
 GenericName=Packet Analyzer
 Comment=Native Qt Widgets packet analyzer with Go capture engine
 Exec=$RUNNER %f
@@ -332,15 +332,15 @@ echo -e "${GREEN}${BOLD}=====================================================${R
 echo -e "${GREEN}${BOLD}         Installation Completed Successfully!        ${RESET}"
 echo -e "${GREEN}${BOLD}=====================================================${RESET}"
 echo ""
-echo -e "${BOLD}How to launch goshark:${RESET}"
+echo -e "${BOLD}How to launch kuro:${RESET}"
 echo "  1. Quick run:          ./run.sh"
 echo "  2. Open a capture:     ./run.sh testdata/http.pcap"
-echo "  3. From active venv:   source .venv/bin/activate && goshark"
+echo "  3. From active venv:   source .venv/bin/activate && kuro"
 echo ""
 echo -e "${BOLD}Command-line utilities:${RESET}"
-echo "  • List interfaces:     ./bin/tgoshark --interfaces"
-echo "  • Live capture CLI:    ./bin/tgoshark --interface <name> --display-filter 'tcp.port == 80'"
-echo "  • Offline CLI view:    ./bin/tgoshark --read testdata/http.pcap"
+echo "  • List interfaces:     ./bin/tkuro --interfaces"
+echo "  • Live capture CLI:    ./bin/tkuro --interface <name> --display-filter 'tcp.port == 80'"
+echo "  • Offline CLI view:    ./bin/tkuro --read testdata/http.pcap"
 echo "  • PCAP edit/slice:     ./bin/goedit -help"
 echo ""
 echo -e "${BOLD}Run test suites:${RESET}"

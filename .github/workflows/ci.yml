@@ -35,5 +35,5 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
-          python -m compileall -q goshark tests
+          python -m compileall -q kuro tests
           python -m unittest discover -s tests -v

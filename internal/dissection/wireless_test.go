@@ -6,7 +6,7 @@ import (
 
 	"github.com/gopacket/gopacket/layers"
 
-	"goshark/internal/capturefile"
+	"kuro/internal/capturefile"
 )
 
 func TestRealWirelessCaptureHasValidByteRanges(t *testing.T) {
@@ -49,3 +49,4 @@ func TestRealWirelessCaptureHasValidByteRanges(t *testing.T) {
 		t.Fatal("wireless beacon did not include its information element layers")
 	}
 }
+
