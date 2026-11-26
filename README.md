@@ -1,4 +1,4 @@
-# kuro
+# kuro - Network Packet Analyzer
 
 A native Qt Widgets packet analyzer with a Go capture engine. The desktop client uses PySide6; it does not embed a browser or WebView. The interface follows the approved matte-black native desktop design.
 
